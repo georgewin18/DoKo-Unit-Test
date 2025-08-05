@@ -1,8 +1,8 @@
 build
 .dart_tool
 android/app/build.gradle.kts
+android/app/build.gradle.kts.backup
 android/app/my-release-key.jks
-lib/main.dart
 pubspec.lock
 macos/Flutter/GeneratedPluginRegistrant.swift
 windows/flutter/generated_plugins.cmake
