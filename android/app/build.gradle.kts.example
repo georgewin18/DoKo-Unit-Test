@@ -1,3 +1,7 @@
+// READ THIS AFTER CLONE THE REPOSITORY
+// Make build.gradle.kts file in this directory using this file as template
+// Change versionCode and versionName in this file
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
