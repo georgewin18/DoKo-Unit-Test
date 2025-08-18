@@ -1,7 +1,9 @@
 import 'package:app/constants/app_string.dart';
 import 'package:app/db/task_db_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'delete_confirmation_dialog.dart';
@@ -34,6 +36,7 @@ class _EditTaskBottomSheetState extends State<EditTaskBottomSheet> {
   late TimeOfDay _initialTime;
 
   bool _hasChanged = false;
+  bool isValidDriveLink = true;
 
   @override
   void initState() {
@@ -207,6 +210,9 @@ class _EditTaskBottomSheetState extends State<EditTaskBottomSheet> {
                       border: InputBorder.none,
                       hintText: appString.taskTitle,
                     ),
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(30)
+                    ],
                   ),
                 ),
                 IconButton(
@@ -264,14 +270,29 @@ class _EditTaskBottomSheetState extends State<EditTaskBottomSheet> {
               leading: const Icon(Icons.attach_file),
               title: TextField(
                 controller: _attachmentController,
+                onChanged: (value) {
+                  final regex = RegExp(
+                    r'^(https?:\/\/)?([\w\-]+\.)*[\w\-]+\.com(\/.*)?$',
+                    caseSensitive: false,
+                  );
+                  setState(() {
+                    isValidDriveLink = value.isEmpty || regex.hasMatch(value);
+                  });
+                },
                 decoration: InputDecoration(
                   hintText: appString.addYourLinkHint,
                   hintStyle: TextStyle(color: Colors.grey),
                   border: InputBorder.none,
                 ),
+                style: TextStyle(
+                  color: isValidDriveLink ? Colors.blue : Colors.red,
+                  decoration:
+                    isValidDriveLink ? TextDecoration.underline : TextDecoration.none,
+                ),
               ),
               trailing:
-                  _initialAttachment.isNotEmpty
+                  isValidDriveLink ?
+                    _initialAttachment.isNotEmpty
                       ? InkWell(
                         onTap: () => _launchURL(_attachmentController.text),
                         borderRadius: BorderRadius.circular(8),
@@ -291,7 +312,8 @@ class _EditTaskBottomSheetState extends State<EditTaskBottomSheet> {
                           ),
                         ),
                       )
-                      : null,
+                      : null
+                    : null,
             ),
 
             const SizedBox(height: 16),
@@ -370,6 +392,38 @@ class _EditTaskBottomSheetState extends State<EditTaskBottomSheet> {
                     onPressed:
                         _hasChanged
                             ? () async {
+                              final title = _titleController.text;
+                              final attachment = _attachmentController.text;
+
+                              final driveLinkRegex = RegExp(
+                                r'^(https?:\/\/)?([\w\-]+\.)+com(\/.*)?$',
+                                caseSensitive: false,
+                              );
+
+                              if (title.isEmpty) {
+                                Fluttertoast.showToast(
+                                  msg: "Title can't be empty!",
+                                  toastLength: Toast.LENGTH_LONG,
+                                  gravity: ToastGravity.TOP,
+                                  backgroundColor: Color(0xFFFF5454),
+                                  textColor: Colors.white,
+                                  fontSize: 16.0,
+                                );
+                                return;
+                              }
+
+                              if (attachment.isNotEmpty && !driveLinkRegex.hasMatch(attachment)) {
+                                Fluttertoast.showToast(
+                                  msg: "Invalid link!",
+                                  toastLength: Toast.LENGTH_LONG,
+                                  gravity: ToastGravity.TOP,
+                                  backgroundColor: Color(0xFFFF5454),
+                                  textColor: Colors.white,
+                                  fontSize: 16.0,
+                                );
+                                return;
+                              }
+
                               if (_selectedDate != null &&
                                   _selectedTime != null) {
                                 final success = await saveTaskUpdate();

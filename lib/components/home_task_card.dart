@@ -49,14 +49,20 @@ class HomeTaskCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF7E1AD1),
-                      fontSize: 14,
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF7E1AD1),
+                        fontSize: 14,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
                     ),
                   ),
+
+                  SizedBox(width: 8),
 
                   Text(
                     "${isToday(date) ? 'Today' : date}, $time",
