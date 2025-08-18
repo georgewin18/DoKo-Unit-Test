@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/services.dart';
 import '../db/focus_timer_db_helper.dart';
 import '../models/focus_timer_model.dart';
 
@@ -134,6 +135,9 @@ class _EditFocusFormState extends State<EditFocusForm> {
                 contentPadding: EdgeInsets.symmetric(vertical: 10),
               ),
               style: TextStyle(fontWeight: FontWeight.w500),
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(20)
+              ],
             ),
           ),
         ],
