@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/services.dart';
 import '../db/focus_timer_db_helper.dart';
 import '../models/focus_timer_model.dart';
 
@@ -14,7 +15,7 @@ class _FocusFormState extends State<FocusForm> {
 
   int focusTime = 20;
   int breakTime = 5;
-  int? selectedSection;
+  int? selectedSection = 2;
   final List<int> sections = [2, 3, 4, 5];
 
   void _decrementTime(String type) {
@@ -123,6 +124,9 @@ class _FocusFormState extends State<FocusForm> {
                 contentPadding: EdgeInsets.symmetric(vertical: 10),
               ),
               style: TextStyle(fontWeight: FontWeight.w500),
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(20)
+              ],
             ),
           ),
         ],
