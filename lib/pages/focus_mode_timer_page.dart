@@ -248,15 +248,29 @@ class _FocusModeTimerPageState extends State<FocusModeTimerPage> {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-          Center(
-            child: Text(
-              widget.focusModeTitle,
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final double buttonWidth = 48.0;
+              final double margin = 16.0;
+
+              double maxTextWidth = constraints.maxWidth - (buttonWidth * 2) - (margin * 2);
+
+              return Center(
+                child: SizedBox(
+                  width: maxTextWidth,
+                  child: Text(
+                    widget.focusModeTitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              );
+            }
           ),
         ],
       ),
