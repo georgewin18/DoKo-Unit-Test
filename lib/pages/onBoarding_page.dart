@@ -109,33 +109,33 @@ class OnboardingScreen extends StatelessWidget {
       pageBodies: [
         OnboardingContent(
           imagePath: 'assets/images/doko.png',
-          title: 'Welcome',
+          title: 'Welcome to DoKo',
           description:
-              'Welcome to our app, Doko the best task management app in Playstore.',
+              'Organize your tasks, achieve your goals.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/1.png',
-          title: 'Interactive Calendar For Task Management',
+          title: 'Plan Every Step',
           description:
-              'No task for today? No Worries Doko would solve that problem for you!',
+              'Visualize your schedule and conquer your deadlines.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/2.png',
-          title: 'Create Your Group',
+          title: 'Collaborative Group',
           description:
-              'Hop onto your group tab and then click on the Create New Group button.',
+              'Work together, share tasks, and achieve goals as a team.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/3.png',
           title: 'Easy Task Making',
           description:
-              'Just a few click! With Doko you can create your task and manage it easily.',
+              'Create, organize, and track your tasks effortlessly—all in one place.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/4.png',
           title: 'Focus Mode',
           description:
-              'No focus, its okay! We got you. With our new focus mode you could be more focus on your task.',
+              'Stay productive with our smart focus timer. Work better, rest smarter.',
         ),
       ],
     );
