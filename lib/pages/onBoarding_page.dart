@@ -50,7 +50,7 @@ class OnboardingScreen extends StatelessWidget {
       ),
       trailingFunction: () => _completeOnboarding(context),
       controllerColor: const Color(0xFF8B5CF6),
-      totalPage: 6,
+      totalPage: 5,
       headerBackgroundColor: Colors.white,
       pageBackgroundColor: Colors.white,
       background: [
