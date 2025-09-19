@@ -88,23 +88,13 @@ class OnboardingScreen extends StatelessWidget {
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF9333EA), Color(0xFF8B5CF6)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
-        // Background untuk slide 5
-        Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
               colors: [Color(0xFFA855F7), Color(0xFF7C3AED)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
           ),
         ),
-        // Background untuk slide 6
+        // Background untuk slide 5
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
@@ -137,18 +127,12 @@ class OnboardingScreen extends StatelessWidget {
         ),
         OnboardingContent(
           imagePath: 'assets/images/3.png',
-          title: 'Group Flow',
-          description:
-              'Give your group a name as you wish and let the magic calculate your task progress.',
-        ),
-        OnboardingContent(
-          imagePath: 'assets/images/4.png',
           title: 'Easy Task Making',
           description:
               'Just a few click! With Doko you can create your task and manage it easily.',
         ),
         OnboardingContent(
-          imagePath: 'assets/images/5.png',
+          imagePath: 'assets/images/4.png',
           title: 'Focus Mode',
           description:
               'No focus, its okay! We got you. With our new focus mode you could be more focus on your task.',
