@@ -25,7 +25,7 @@ class OnboardingScreen extends StatelessWidget {
       finishButtonText: 'Start Now',
       onFinish: () => _completeOnboarding(context),
       finishButtonStyle: const FinishButtonStyle(
-        backgroundColor: Color(0xFF8B5CF6),
+        backgroundColor: Color(0xFF7B6EF2),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(25)),
         ),
@@ -34,7 +34,7 @@ class OnboardingScreen extends StatelessWidget {
         'Skip',
         style: TextStyle(
           fontSize: 16,
-          color: Color(0xFF8B5CF6),
+          color: Color(0xFF7B6EF2),
           fontWeight: FontWeight.w600,
           fontFamily: 'Poppins',
         ),
@@ -43,13 +43,13 @@ class OnboardingScreen extends StatelessWidget {
         'Skip',
         style: TextStyle(
           fontSize: 16,
-          color: Color(0xFF8B5CF6),
+          color: Color(0xFF7B6EF2),
           fontWeight: FontWeight.w600,
           fontFamily: 'Poppins',
         ),
       ),
       trailingFunction: () => _completeOnboarding(context),
-      controllerColor: const Color(0xFF8B5CF6),
+      controllerColor: const Color(0xFF7B6EF2),
       totalPage: 5,
       headerBackgroundColor: Colors.white,
       pageBackgroundColor: Colors.white,
