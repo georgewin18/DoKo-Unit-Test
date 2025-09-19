@@ -23,8 +23,8 @@ class OnboardingContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Container(
-            width: 350,
-            height: 350,
+            width: 450,
+            height: 450,
             child: Image.asset(imagePath, fit: BoxFit.contain),
           ),
           const SizedBox(height: 30),
