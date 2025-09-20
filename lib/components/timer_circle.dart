@@ -49,7 +49,7 @@ class TimerPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     final Paint progressCircle = Paint()
-      ..color = color
+      ..color = Color(0xFF7B6EF2)
       ..strokeWidth = 6
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -74,7 +74,7 @@ class TimerPainter extends CustomPainter {
       center.dy + radius * sin(angle),
     );
 
-    final Paint orbitDot = Paint()..color = color;
+    final Paint orbitDot = Paint()..color = const Color(0xFF7B6EF2);
     canvas.drawCircle(orbitDotPosition, 10, orbitDot);
   }
 

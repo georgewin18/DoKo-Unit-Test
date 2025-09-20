@@ -217,9 +217,10 @@ class _EditTaskBottomSheetState extends State<EditTaskBottomSheet> {
                 ),
                 IconButton(
                   onPressed: () async {
-                    final confirmed = await deleteTaskConfirmationDialog(
+                    final confirmed = await showDeleteConfirmationDialog(
                       context,
-                      widget.task,
+                      itemName: widget.task.task_name,
+                      noun: 'task'
                     );
 
                     if (confirmed) {
