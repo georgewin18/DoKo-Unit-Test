@@ -1,3 +1,4 @@
+import 'package:app/components/discard_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/services.dart';
@@ -15,8 +16,8 @@ class _FocusFormState extends State<FocusForm> {
 
   int focusTime = 20;
   int breakTime = 5;
-  int? selectedSection = 2;
-  final List<int> sections = [2, 3, 4, 5];
+  int? selectedSection = 1;
+  final List<int> sections = [1, 2, 3, 4];
 
   void _decrementTime(String type) {
     setState(() {
@@ -45,46 +46,20 @@ class _FocusFormState extends State<FocusForm> {
       await FocusTimerDbHelper.addFocusTimer(newTimer);
 
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Data saved to database!")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Data saved to database!")));
 
       timerNameController.clear(); // Clear form after saving
 
       if (!mounted) return;
       Navigator.pop(context, true);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill in all fields")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Please fill in all fields")));
     }
   }
-
-
-  void _discardData() async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Discard Changes?'),
-        content: Text('Are you sure you want to discard your changes?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text('Yes, Discard'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true) {
-      Navigator.pop(context, false); // Kembali ke halaman sebelumnya tanpa menyimpan
-    }
-  }
-
 
   Widget _buildCardWrapper({required Widget child}) {
     return Container(
@@ -124,9 +99,7 @@ class _FocusFormState extends State<FocusForm> {
                 contentPadding: EdgeInsets.symmetric(vertical: 10),
               ),
               style: TextStyle(fontWeight: FontWeight.w500),
-              inputFormatters: [
-                LengthLimitingTextInputFormatter(20)
-              ],
+              inputFormatters: [LengthLimitingTextInputFormatter(20)],
             ),
           ),
         ],
@@ -174,7 +147,7 @@ class _FocusFormState extends State<FocusForm> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text("Select Section", style: TextStyle(fontWeight: FontWeight.w600)),
+          Text("Section", style: TextStyle(fontWeight: FontWeight.w600)),
           SizedBox(width: 12),
           Expanded(
             child: Padding(
@@ -189,10 +162,13 @@ class _FocusFormState extends State<FocusForm> {
                             .map(
                               (e) => DropdownMenuItem<int>(
                                 value: e,
-                                child: Text("$e intervals"),
+                                child: Text(
+                                  "$e ${e == 1 ? 'section' : 'sections'}",
+                                ),
                               ),
                             )
                             .toList(),
+
                     onChanged:
                         (value) => setState(() => selectedSection = value),
                     buttonStyleData: ButtonStyleData(
@@ -226,6 +202,7 @@ class _FocusFormState extends State<FocusForm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       extendBodyBehindAppBar: true,
       body: SafeArea(
         top: false,
@@ -234,28 +211,47 @@ class _FocusFormState extends State<FocusForm> {
             Container(
               width: double.infinity,
               padding: EdgeInsets.only(
-                top: MediaQuery.of(context).padding.top + 30,
+                top: MediaQuery.of(context).padding.top + 20,
                 bottom: 16,
+                left: 16,
+                right: 16,
               ),
-              decoration: BoxDecoration(
-                color: Color(0xFF7E1AD1),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x807E1AD1),
-                    blurRadius: 12,
-                    offset: Offset(0, 4),
+              decoration: BoxDecoration(color: Color(0xFF7B6EF2)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  GestureDetector(
+                    onTap: () async {
+                      final shouldDiscard = await showDiscardChangesDialog(
+                        context,
+                      );
+                      if (shouldDiscard) {
+                        Navigator.of(
+                          context,
+                        ).pop(); // balik ke halaman sebelumnya
+                      }
+                    },
+                    child: Icon(
+                      Icons.arrow_back,
+                      color: Colors.white,
+                      size: 28,
+                    ),
                   ),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        'Add Your Focus',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 40),
                 ],
-              ),
-              child: Center(
-                child: Text(
-                  'Add Your Focus',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
             ),
             Expanded(
@@ -285,36 +281,20 @@ class _FocusFormState extends State<FocusForm> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               child: Row(
                 children: [
                   Expanded(
-                    child: ElevatedButton(
-                      onPressed: _discardData,
-                      style: OutlinedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: Colors.black,
-                        padding: EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                      ),
-                      child: Text("Discard"),
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: ElevatedButton(
+                    child: FloatingActionButton(
                       onPressed: _saveData,
-                      style: ElevatedButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        backgroundColor: Color(0xFF4D107F),
-                        padding: EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
+                      backgroundColor: Color(0xFF7B6EF2),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
                       ),
-                      child: Text("Save"),
+                      child: Text(
+                        "Save",
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
                   ),
                 ],
