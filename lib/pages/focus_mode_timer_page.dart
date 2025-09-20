@@ -6,7 +6,6 @@ import 'package:app/components/timer_circle.dart';
 import 'package:app/components/timer_control_buttons.dart';
 import 'package:app/widgets/shared_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_lucide/flutter_lucide.dart';
 
 class FocusModeTimerPage extends StatefulWidget {
   final String focusModeTitle;
@@ -237,14 +236,18 @@ class _FocusModeTimerPageState extends State<FocusModeTimerPage> {
   Widget _appBar() {
     return Container(
       height: 56,
-      padding: EdgeInsets.symmetric(horizontal: 8),
+      padding: EdgeInsets.symmetric(horizontal: 2),
       child: Stack(
         alignment: Alignment.center,
         children: [
           Align(
             alignment: Alignment.centerLeft,
             child: IconButton(
-              icon: Icon(LucideIcons.chevron_left, color: Colors.black),
+              icon: Icon(
+                      Icons.arrow_back,
+                      color: Colors.black,
+                      size: 28,
+                    ),
               onPressed: () => Navigator.pop(context),
             ),
           ),
