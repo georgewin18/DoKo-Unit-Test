@@ -67,8 +67,8 @@ class FocusModeCard extends StatelessWidget {
               title,
               style: const TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF7E1AD1)
+                  fontWeight: FontWeight.normal,
+                  color: Colors.black
               ),
             ),
             const SizedBox(height: 12),
