@@ -190,10 +190,17 @@ class _DetailGroupPageState extends State<DetailGroupPage> {
                                 await _reloadGroup();
                               }
                             } else if (result == 'delete') {
-                              await deleteGroupConfirmationDialog(
+                              final ok = await showDeleteConfirmationDialog(
                                 context,
-                                _group,
+                                itemName: _group.name,
+                                noun: 'group',
                               );
+                              if (ok) {
+                                await TaskGroupDBHelper.deleteTaskGroup(
+                                  _group.id,
+                                ); if (context.mounted)
+                                  Navigator.pop(context, true);
+                              }
                             }
                           },
                           child: Container(
