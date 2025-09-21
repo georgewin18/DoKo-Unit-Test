@@ -55,7 +55,7 @@ class _NotificationPageState extends State<NotificationPage> {
             width: double.infinity,
             height: 120,
             decoration: const BoxDecoration(
-              color: Color(0xFF7E1AD1),
+              color: Color(0xFF7B6EF2),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(0),
                 bottomRight: Radius.circular(0),
@@ -68,7 +68,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: const Icon(
-                    LucideIcons.chevron_left, 
+                    LucideIcons.arrow_left, 
                     color: Colors.white,
                     size: 24, 
                   ),
