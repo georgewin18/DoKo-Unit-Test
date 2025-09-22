@@ -50,7 +50,7 @@ class OnboardingScreen extends StatelessWidget {
       ),
       trailingFunction: () => _completeOnboarding(context),
       controllerColor: const Color(0xFF7B6EF2),
-      totalPage: 5,
+      totalPage: 6,
       headerBackgroundColor: Colors.white,
       pageBackgroundColor: Colors.white,
       background: [
@@ -94,7 +94,17 @@ class OnboardingScreen extends StatelessWidget {
             ),
           ),
         ),
-        // Background untuk slide 5
+        // Background untuk slide 5 // group member
+        Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFA855F7), Color(0xFF7C3AED)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+        ),
+        // Background untuk slide 6
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
@@ -133,6 +143,12 @@ class OnboardingScreen extends StatelessWidget {
         ),
         OnboardingContent(
           imagePath: 'assets/images/4.png',
+          title: 'Team Up',
+          description:
+              'Add your friends to the group and finish tasks faster.',
+        ),
+        OnboardingContent(
+          imagePath: 'assets/images/5.png',
           title: 'Focus Mode',
           description:
               'Stay productive with our smart focus timer. Work better, rest smarter.',
