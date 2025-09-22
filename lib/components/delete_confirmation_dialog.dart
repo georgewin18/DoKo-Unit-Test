@@ -9,6 +9,14 @@ Future<bool> showDeleteConfirmationDialog(
   String cancelText = 'Cancel',
   String confirmText = 'Delete',
 }) async {
+  final ct = confirmText.trim().toLowerCase();
+  final question =
+      ct == 'delete'
+          ? 'Are you sure you want to delete "$itemName"?'
+          : ct == 'remove'
+          ? 'Are you sure you want to remove "$itemName"?'
+          : 'Are you sure you want to ${ct} "$itemName"?';
+
   final result = await showDialog<bool>(
     context: context,
     builder: (BuildContext context) {
@@ -22,7 +30,7 @@ Future<bool> showDeleteConfirmationDialog(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Are you sure you want to delete "$itemName"?',
+              question,
               style: const TextStyle(fontSize: 16),
               textAlign: TextAlign.center,
             ),
