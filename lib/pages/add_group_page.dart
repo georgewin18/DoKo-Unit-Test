@@ -14,25 +14,6 @@ class _AddGroupPageState extends State<AddGroupPage> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _groupNameController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
-  final TextEditingController _memberController = TextEditingController();
-
-  final List<Map<String, String>> members = [
-    {"name": "You", "role": "Owner"},
-  ];
-
-  void _addMember() {
-    if (_memberController.text.trim().isEmpty) return;
-    setState(() {
-      members.add({"name": _memberController.text.trim(), "role": "Member"});
-      _memberController.clear();
-    });
-  }
-
-  void _removeMember(int index) {
-    setState(() {
-      members.removeAt(index);
-    });
-  }
 
   Future<void> _saveGroup(BuildContext context) async {
     final title = _groupNameController.text.trim();
@@ -75,7 +56,9 @@ class _AddGroupPageState extends State<AddGroupPage> {
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Error: Could not retrieve the created group.")),
+            const SnackBar(
+              content: Text("Error: Could not retrieve the created group."),
+            ),
           );
           Navigator.pop(context);
         }
@@ -102,7 +85,7 @@ class _AddGroupPageState extends State<AddGroupPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          "Add Group",
+          "Edit Group",
           style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
         ),
       ),
@@ -126,10 +109,11 @@ class _AddGroupPageState extends State<AddGroupPage> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                   ),
-                  validator: (value) =>
-                      value == null || value.trim().isEmpty
-                          ? "Group name cannot be empty"
-                          : null,
+                  validator:
+                      (value) =>
+                          value == null || value.trim().isEmpty
+                              ? "Group name cannot be empty"
+                              : null,
                 ),
                 const SizedBox(height: 16),
 
@@ -140,61 +124,15 @@ class _AddGroupPageState extends State<AddGroupPage> {
                 const SizedBox(height: 4),
                 TextFormField(
                   controller: _descriptionController,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
+                  maxLength: 100,
+                  decoration: const InputDecoration(
+                    labelText: "Description",
+                    border: OutlineInputBorder(),
                   ),
+                  maxLines: 3,
                 ),
+
                 const SizedBox(height: 16),
-
-                const Text(
-                  "Add Group Member",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _memberController,
-                        decoration: InputDecoration(
-                          hintText: "Type member's email or username",
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                ),
-                const SizedBox(height: 24),
-
-                ...members.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final member = entry.value;
-                  final isOwner = member["role"] == "Owner";
-                  return ListTile(
-                    leading: CircleAvatar(
-                      child: Text(member["name"]![0]),
-                    ),
-                    title: Text(member["name"]!),
-                    subtitle: Text(member["role"]!),
-                    trailing: !isOwner
-                        ? TextButton(
-                            onPressed: () => _removeMember(index),
-                            style: TextButton.styleFrom(
-                              foregroundColor: const Color(0xFFFF9292),
-                              side: const BorderSide(color: Color(0xFFFF9292)),
-                            ),
-                            child: const Text("Remove"),
-                          )
-                        : null,
-                  );
-                }),
-                const SizedBox(height: 100),
               ],
             ),
           ),
@@ -220,7 +158,11 @@ class _AddGroupPageState extends State<AddGroupPage> {
             },
             child: const Text(
               "Save",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white, 
+              ),
             ),
           ),
         ),
