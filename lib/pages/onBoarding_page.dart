@@ -25,7 +25,7 @@ class OnboardingScreen extends StatelessWidget {
       finishButtonText: 'Start Now',
       onFinish: () => _completeOnboarding(context),
       finishButtonStyle: const FinishButtonStyle(
-        backgroundColor: Color(0xFF8B5CF6),
+        backgroundColor: Color(0xFF7B6EF2),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(25)),
         ),
@@ -34,7 +34,7 @@ class OnboardingScreen extends StatelessWidget {
         'Skip',
         style: TextStyle(
           fontSize: 16,
-          color: Color(0xFF8B5CF6),
+          color: Color(0xFF7B6EF2),
           fontWeight: FontWeight.w600,
           fontFamily: 'Poppins',
         ),
@@ -43,13 +43,13 @@ class OnboardingScreen extends StatelessWidget {
         'Skip',
         style: TextStyle(
           fontSize: 16,
-          color: Color(0xFF8B5CF6),
+          color: Color(0xFF7B6EF2),
           fontWeight: FontWeight.w600,
           fontFamily: 'Poppins',
         ),
       ),
       trailingFunction: () => _completeOnboarding(context),
-      controllerColor: const Color(0xFF8B5CF6),
+      controllerColor: const Color(0xFF7B6EF2),
       totalPage: 6,
       headerBackgroundColor: Colors.white,
       pageBackgroundColor: Colors.white,
@@ -88,13 +88,13 @@ class OnboardingScreen extends StatelessWidget {
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF9333EA), Color(0xFF8B5CF6)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+              colors: [Color(0xFFA855F7), Color(0xFF7C3AED)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
           ),
         ),
-        // Background untuk slide 5
+        // Background untuk slide 5 // group member
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
@@ -119,39 +119,39 @@ class OnboardingScreen extends StatelessWidget {
       pageBodies: [
         OnboardingContent(
           imagePath: 'assets/images/doko.png',
-          title: 'Welcome',
+          title: 'Welcome to DoKo',
           description:
-              'Welcome to our app, Doko the best task management app in Playstore.',
+              'Organize your tasks, achieve your goals.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/1.png',
-          title: 'Interactive Calendar For Task Management',
+          title: 'Plan Every Step',
           description:
-              'No task for today? No Worries Doko would solve that problem for you!',
+              'Visualize your schedule and conquer your deadlines.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/2.png',
-          title: 'Create Your Group',
+          title: 'Collaborative Group',
           description:
-              'Hop onto your group tab and then click on the Create New Group button.',
+              'Work together, share tasks, and achieve goals as a team.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/3.png',
-          title: 'Group Flow',
+          title: 'Easy Task Making',
           description:
-              'Give your group a name as you wish and let the magic calculate your task progress.',
+              'Create, organize, and track your tasks effortlessly—all in one place.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/4.png',
-          title: 'Easy Task Making',
+          title: 'Team Up',
           description:
-              'Just a few click! With Doko you can create your task and manage it easily.',
+              'Add your friends to the group and finish tasks faster.',
         ),
         OnboardingContent(
           imagePath: 'assets/images/5.png',
           title: 'Focus Mode',
           description:
-              'No focus, its okay! We got you. With our new focus mode you could be more focus on your task.',
+              'Stay productive with our smart focus timer. Work better, rest smarter.',
         ),
       ],
     );

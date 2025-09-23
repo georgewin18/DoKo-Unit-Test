@@ -23,8 +23,8 @@ class OnboardingContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Container(
-            width: 350,
-            height: 350,
+            width: 450,
+            height: 450,
             child: Image.asset(imagePath, fit: BoxFit.contain),
           ),
           const SizedBox(height: 30),
@@ -32,7 +32,7 @@ class OnboardingContent extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Color(0xFF8B5CF6),
+              color: Color(0xFF7B6EF2),
               fontSize: 24.0,
               fontWeight: FontWeight.w600,
               fontFamily: 'Poppins',
