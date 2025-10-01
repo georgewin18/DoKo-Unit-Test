@@ -8,3 +8,4 @@ macos/Flutter/GeneratedPluginRegistrant.swift
 windows/flutter/generated_plugins.cmake
 .flutter-plugins
 .flutter-plugins-dependencies
+.env
