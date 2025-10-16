@@ -4,6 +4,7 @@ import 'package:app/features/focus-mode/presentation/widgets/progress_steps.dart
 import 'package:app/features/focus-mode/presentation/widgets/shared_widgets.dart';
 import 'package:app/features/focus-mode/presentation/widgets/timer_circle.dart';
 import 'package:app/features/focus-mode/presentation/widgets/timer_control_buttons.dart';
+import 'package:app/features/focus-mode/presentation/widgets/discard_confirmation_dialog.dart';
 import 'package:flutter/material.dart';
 
 class FocusModeTimerPage extends StatefulWidget {
@@ -123,8 +124,8 @@ class _FocusModeTimerPageState extends State<FocusModeTimerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: isFinished ? _buildFinishBody() : _buildTimerBody(),
-    );
-  }
+      );
+      }
 
   Widget _buildTimerBody() {
     final progress = 1 - remainingSeconds / (isFocusMode ? focusDuration : breakDuration);
@@ -153,9 +154,9 @@ class _FocusModeTimerPageState extends State<FocusModeTimerPage> {
             fit: FlexFit.loose,
             child: TweenAnimationBuilder<double>(
               tween: Tween<double>(
-                  begin: 0,
-                  end: progress
-              ),
+                begin: 0, 
+                end: progress
+                ),
               duration: Duration(seconds: 1),
               builder: (context, animatedProgress, child) {
                 return TimerCircle(
@@ -192,43 +193,43 @@ class _FocusModeTimerPageState extends State<FocusModeTimerPage> {
 
   Widget _buildFinishBody() {
     return Padding(
-        padding: EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            SizedBox(height: 32),
+      padding: EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          SizedBox(height: 32),
 
-            _appBar(),
+          _appBar(),
 
-            SizedBox(height: 48),
+          SizedBox(height: 48),
 
-            Text(
-              'Mission accomplished, and now\nthe trophy is yours. Well done!',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
+          Text(
+            'Mission accomplished, and now\nthe trophy is yours. Well done!',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
 
-            SizedBox(height: 80),
+          SizedBox(height: 80),
 
-            Image.asset(
-              'assets/images/focus_mode_complete.png',
-              width: 300,
-            ),
+          Image.asset(
+            'assets/images/focus_mode_complete.png',
+             width: 300,
+             ),
 
-            SizedBox(height: 148),
+          SizedBox(height: 148),
 
-            buildShadowedButton(
-              child: CircleAvatar(
-                radius: 32,
-                backgroundColor: Colors.white,
-                child: IconButton(
-                  icon: Icon(Icons.restart_alt, size: 32),
-                  onPressed: _restartSession,
-                ),
+          buildShadowedButton(
+            child: CircleAvatar(
+              radius: 32,
+              backgroundColor: Colors.white,
+              child: IconButton(
+                icon: Icon(Icons.restart_alt, size: 32),
+                onPressed: _restartSession,
               ),
             ),
-          ],
-        )
+          ),
+        ],
+      )
     );
   }
 
@@ -243,11 +244,18 @@ class _FocusModeTimerPageState extends State<FocusModeTimerPage> {
             alignment: Alignment.centerLeft,
             child: IconButton(
               icon: Icon(
-                      Icons.arrow_back,
-                      color: Colors.black,
-                      size: 28,
-                    ),
-              onPressed: () => Navigator.pop(context),
+                Icons.arrow_back, 
+                color: Colors.black, 
+                size: 28,
+                ),
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return const DiscardConfirmationDialog();
+                  },
+                );
+              },
             ),
           ),
           LayoutBuilder(
