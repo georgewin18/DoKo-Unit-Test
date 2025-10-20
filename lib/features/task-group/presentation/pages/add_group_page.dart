@@ -51,6 +51,13 @@ class _AddGroupPageState extends State<AddGroupPage> {
       final newGroupId = await notifier.addGroup(name, description);
 
       if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Task Group added successfully'),
+            backgroundColor: Colors.green,
+          ),
+        );
+
         final newGroup = notifier.groups.firstWhere((group) => group.id == newGroupId);
         context.pushReplacement(
           '/groups/${newGroup.id}',
