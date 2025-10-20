@@ -76,6 +76,8 @@ class _SignUpPageState extends State<SignUpPage> {
       String message;
       if (e.message.toLowerCase().contains('user already registered')) {
         message = "This email is already registered. Please sign in instead.";
+      } else if (e.message.toLowerCase().contains('invalid')) {
+        message = "Invalid email! Please use a valid email.";
       } else {
         message = "Can't connect to the server. Please check your connection.";
         debugPrint('Auth Error: ${e.message}');
