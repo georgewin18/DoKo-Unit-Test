@@ -158,8 +158,14 @@ class _ManageMemberSheetState extends State<ManageMemberSheet> {
                                 fontSize: 14,
                               );
                             } catch (e) {
+                              String errorMessage = "Something went wrong!";
+                              
+                              if (e.toString().toLowerCase().contains('cant found user with the username')) {
+                                errorMessage = "Username not found. Please check the username and try again";
+                              }
+
                               Fluttertoast.showToast(
-                                msg: "Something went wrong!",
+                                msg: errorMessage,
                                 toastLength: Toast.LENGTH_SHORT,
                                 gravity: ToastGravity.TOP,
                                 backgroundColor: Colors.red,
