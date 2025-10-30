@@ -78,7 +78,7 @@ class TaskGroupNotifier extends ChangeNotifier {
       _isAscending = !_isAscending;
     } else {
       _sortBy = criteria;
-      _isAscending = criteria == 'date';
+      _isAscending = criteria != 'date';
     }
     _sort();
     notifyListeners();
